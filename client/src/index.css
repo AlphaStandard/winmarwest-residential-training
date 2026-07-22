@@ -1,0 +1,329 @@
+/* =============================================================================
+   The Alpha Standard — Project Manager Residential Reconstruction Training Program
+   Design System: The Alpha Standard
+   Dark cockpit — deep navy backgrounds, electric blue accents, chrome text.
+   Fonts: Oswald (headings), Inter (body), JetBrains Mono (markers/metadata)
+   ============================================================================= */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Alpha Standard custom tokens */
+  --font-display: 'Oswald', sans-serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --alpha-blue: oklch(0.62 0.2 240);
+  --alpha-blue-bright: oklch(0.72 0.22 230);
+  --alpha-blue-dim: oklch(0.45 0.15 240);
+  --alpha-chrome: oklch(0.85 0.005 260);
+  --alpha-bg: oklch(0.12 0.02 260);
+  --alpha-card: oklch(0.16 0.02 260);
+  --alpha-card-hover: oklch(0.19 0.02 260);
+  --alpha-border: oklch(0.25 0.03 260);
+  --alpha-muted: oklch(0.55 0.01 260);
+  --alpha-success: oklch(0.65 0.18 155);
+  --alpha-warning: oklch(0.75 0.18 75);
+  --alpha-danger: oklch(0.65 0.2 25);
+}
+
+/* Dark theme — Alpha Standard */
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.12 0.02 260);
+  --foreground: oklch(0.85 0.005 260);
+  --card: oklch(0.16 0.02 260);
+  --card-foreground: oklch(0.85 0.005 260);
+  --popover: oklch(0.16 0.02 260);
+  --popover-foreground: oklch(0.85 0.005 260);
+  --primary: oklch(0.62 0.2 240);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.20 0.02 260);
+  --secondary-foreground: oklch(0.75 0.005 260);
+  --muted: oklch(0.20 0.02 260);
+  --muted-foreground: oklch(0.55 0.01 260);
+  --accent: oklch(0.62 0.2 240);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.25 0.03 260);
+  --input: oklch(0.20 0.02 260);
+  --ring: oklch(0.62 0.2 240);
+  --chart-1: oklch(0.62 0.2 240);
+  --chart-2: oklch(0.72 0.22 230);
+  --chart-3: oklch(0.45 0.15 240);
+  --chart-4: oklch(0.65 0.18 155);
+  --chart-5: oklch(0.75 0.18 75);
+  --sidebar: oklch(0.10 0.02 260);
+  --sidebar-foreground: oklch(0.85 0.005 260);
+  --sidebar-primary: oklch(0.62 0.2 240);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.62 0.2 240 / 0.12);
+  --sidebar-accent-foreground: oklch(0.85 0.005 260);
+  --sidebar-border: oklch(0.20 0.02 260);
+  --sidebar-ring: oklch(0.62 0.2 240);
+}
+
+/* Force dark theme always */
+.dark {
+  --background: oklch(0.12 0.02 260);
+  --foreground: oklch(0.85 0.005 260);
+  --card: oklch(0.16 0.02 260);
+  --card-foreground: oklch(0.85 0.005 260);
+  --popover: oklch(0.16 0.02 260);
+  --popover-foreground: oklch(0.85 0.005 260);
+  --primary: oklch(0.62 0.2 240);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.20 0.02 260);
+  --secondary-foreground: oklch(0.75 0.005 260);
+  --muted: oklch(0.20 0.02 260);
+  --muted-foreground: oklch(0.55 0.01 260);
+  --accent: oklch(0.62 0.2 240);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.25 0.03 260);
+  --input: oklch(0.20 0.02 260);
+  --ring: oklch(0.62 0.2 240);
+  --sidebar: oklch(0.10 0.02 260);
+  --sidebar-foreground: oklch(0.85 0.005 260);
+  --sidebar-primary: oklch(0.62 0.2 240);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.62 0.2 240 / 0.12);
+  --sidebar-accent-foreground: oklch(0.85 0.005 260);
+  --sidebar-border: oklch(0.20 0.02 260);
+  --sidebar-ring: oklch(0.62 0.2 240);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* Alpha Standard utilities */
+  .alpha-grid {
+    background-image:
+      linear-gradient(rgba(0, 153, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 153, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .section-marker {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: oklch(0.62 0.2 240);
+  }
+
+  .callout-box {
+    border-left: 3px solid oklch(0.62 0.2 240);
+    background: oklch(0.62 0.2 240 / 0.08);
+    padding: 1rem 1.25rem;
+    border-radius: 0 0.375rem 0.375rem 0;
+  }
+
+  .callout-warning {
+    border-left: 3px solid oklch(0.75 0.18 75);
+    background: oklch(0.75 0.18 75 / 0.08);
+    padding: 1rem 1.25rem;
+    border-radius: 0 0.375rem 0.375rem 0;
+  }
+
+  .callout-success {
+    border-left: 3px solid oklch(0.65 0.18 155);
+    background: oklch(0.65 0.18 155 / 0.08);
+    padding: 1rem 1.25rem;
+    border-radius: 0 0.375rem 0.375rem 0;
+  }
+
+  .callout-danger {
+    border-left: 3px solid oklch(0.65 0.2 25);
+    background: oklch(0.65 0.2 25 / 0.08);
+    padding: 1rem 1.25rem;
+    border-radius: 0 0.375rem 0.375rem 0;
+  }
+
+  .alpha-glow {
+    box-shadow: 0 0 20px oklch(0.62 0.2 240 / 0.3);
+  }
+
+  .alpha-btn-primary {
+    background: oklch(0.62 0.2 240);
+    color: oklch(0.98 0 0);
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.625rem 1.5rem;
+    border-radius: 0.375rem;
+    transition: all 0.2s ease;
+  }
+
+  .alpha-btn-primary:hover {
+    background: oklch(0.72 0.22 230);
+    box-shadow: 0 0 16px oklch(0.62 0.2 240 / 0.4);
+  }
+
+  .alpha-btn-outline {
+    border: 1px solid oklch(0.62 0.2 240);
+    color: oklch(0.62 0.2 240);
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.625rem 1.5rem;
+    border-radius: 0.375rem;
+    background: transparent;
+    transition: all 0.2s ease;
+  }
+
+  .alpha-btn-outline:hover {
+    background: oklch(0.62 0.2 240 / 0.12);
+  }
+
+  .alpha-module-card {
+    background: oklch(0.16 0.02 260);
+    border: 1px solid oklch(0.25 0.03 260);
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+  }
+
+  .alpha-module-card:hover {
+    border-color: oklch(0.62 0.2 240 / 0.5);
+    background: oklch(0.19 0.02 260);
+    box-shadow: 0 4px 24px oklch(0.62 0.2 240 / 0.1);
+  }
+
+  .alpha-page-header {
+    background: oklch(0.16 0.02 260);
+    border-bottom: 1px solid oklch(0.25 0.03 260);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .alpha-page-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, oklch(0.62 0.2 240), oklch(0.72 0.22 230), transparent);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: oklch(0.12 0.02 260); }
+::-webkit-scrollbar-thumb { background: oklch(0.30 0.02 260); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: oklch(0.40 0.02 260); }
+
+/* Print styles */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-family: Georgia, serif;
+  }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .alpha-grid { background-image: none !important; }
+  h1, h2, h3, h4, h5, h6 {
+    color: black !important;
+    text-transform: uppercase;
+  }
+  .print-page-break { page-break-before: always; }
+  a { color: black !important; text-decoration: none !important; }
+}

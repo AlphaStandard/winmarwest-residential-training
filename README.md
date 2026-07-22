@@ -1,38 +1,52 @@
-# WINMAR West — Residential Training Site
+# WINMAR West — Residential Reconstruction Training
 
-Offline backup / working copy of the site published at
+Source code **and** a deployed backup of the training site published at
 **https://winmarwest-residential-training.manus.space**
 
-Mirrored from the live deployment on **2026-07-22**. This is the built
-(Vite/React) output, made fully self-contained: all images that were served
-from external Manus/CloudFront CDNs have been downloaded into `media/` and the
-references rewritten to local paths, so the site survives even if Manus goes away.
+Exported from Manus and moved to GitHub on **2026-07-22** so the project is
+safe independently of Manus.
 
-## Structure
+## What's in this repo
 
 ```
-index.html                 # entry page (single-page app)
-assets/index-*.css         # bundled styles
-assets/index-*.js          # bundled app
-media/                     # all images, pulled local from the CDNs
+/                     Editable source — the real Vite + React + TypeScript project.
+  client/             Front end (React). Pages live in client/src/pages/.
+  server/             Small Node server used for dev/preview.
+  shared/             Code shared between client and server.
+  package.json        Dependencies and scripts.
+  vite.config.ts      Build config.
+deployed-snapshot/    A frozen, self-contained copy of the LIVE site as it was
+                      on 2026-07-22 (all images pulled local). Opens with no build
+                      step — good as a guaranteed recovery copy.
 ```
 
-## Preview locally
+The site is a **28-module** training program (each module has a lesson page, a
+quiz, and a test). The reusable building blocks are
+`client/src/components/ModuleTemplate.tsx`, `QuizTemplate.tsx`, and
+`TestTemplate.tsx` — copy these to build new modules or new training sites.
 
-The app uses root-relative paths, so open it through a local web server (not by
-double-clicking the file):
+## Run / edit the source
+
+Requires [Node.js](https://nodejs.org) and [pnpm](https://pnpm.io) (`npm i -g pnpm`).
 
 ```bash
-cd winmarwest-residential-training
+pnpm install      # install dependencies (first time only)
+pnpm dev          # start the dev server, then open the URL it prints
+pnpm build        # produce a production build in dist/
+```
+
+## Just view the frozen snapshot (no build needed)
+
+```bash
+cd deployed-snapshot
 python3 -m http.server 8000
-# then open http://localhost:8000
+# open http://localhost:8000
 ```
 
 ## Notes
 
-- Two external `<script>` tags remain by design and are harmless: Plausible
-  analytics and the Manus space-editor overlay. They simply no-op offline.
-- YouTube thumbnails load from `img.youtube.com` at runtime (dynamic video IDs),
-  so they are intentionally left as remote references.
-- The original **editable Manus project** is not included here — this is the
-  deployed build. Keep editing in Manus and re-mirror to update this backup.
+- Hero/section images are referenced from Manus CDNs in the *source*; the
+  `deployed-snapshot/` copy has them downloaded locally, so it renders even if
+  those CDNs go away.
+- The editable source was exported directly from Manus (the "Download as ZIP"
+  option), so it is the same code Manus was building from.
